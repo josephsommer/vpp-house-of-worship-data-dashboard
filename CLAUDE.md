@@ -1,0 +1,1 @@
+This project sets up a data viewer for a spreadsheet data set on violent attacks occuring in houses of worship. The goal is to provide easy to access statistics and case studies to a non technical audience.

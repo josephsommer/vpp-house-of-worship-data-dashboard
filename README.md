@@ -1,0 +1,55 @@
+# Homicides at Houses of Worship
+
+A static site for exploring the Violence Project's House of Worship database: 399 cases, 2000–2025.
+
+- **Cases**: search, filter by any field, and read each case in full.
+- **Charts**: bar and pie charts of cases, people killed, people injured, or averages, by any coded field. Click a bar or slice to see its cases.
+- **Ask**: plain-English questions, such as "which states had the most shootings since 2015".
+
+Everything runs in the browser. There is no server, build step, framework or network call.
+
+## Run it
+
+Open `index.html`, or serve the folder:
+
+    python -m http.server 8123
+
+## Publish it
+
+Upload `index.html`, `css/` and `js/` to any static host (GitHub Pages, Netlify, S3). The spreadsheet, `tools/` and `tests/` are not needed there.
+
+## Update the data
+
+The site reads `js/data.js`, generated from the workbook:
+
+    pip install -r tools/requirements.txt
+    python tools/build_data.py
+
+The script stops if a column is missing, and lists anything in the workbook that looked wrong. New columns need a line in its field list.
+
+## How Ask works
+
+`js/nlq.js` is a rule-based parser, not an AI model. It matches words to the database's fields and values, works out whether a description means the victim or the perpetrator, and searches the case write-ups for words it cannot place. The "Read as" chips show how a question was understood, and each can be removed.
+
+It returns a small query object (`filters`, `measure`, `group`, ...). To use an LLM later, have it return the same object in place of `parse()`. An API key cannot be hidden in a static site, so that would need a small proxy or a key each user supplies.
+
+To teach it a new word, add it to the lists at the top of the file and a line to `tests/nlq.test.js`.
+
+## Reading the numbers
+
+- "No evidence" means researchers found nothing on record. It does not rule something out.
+- "Mass shooting" in Ask means four or more people killed with a firearm. The database has no such field.
+- Region is added from the state, using Census Bureau regions.
+- Victims recorded as "Unborn", "1 month" or "11 months" count as age 0 in age filters and averages.
+
+## Tests
+
+    node --test "tests/*.test.js"
+
+| File | Role |
+|---|---|
+| `js/engine.js` | Filtering and aggregation |
+| `js/nlq.js` | Question to query |
+| `js/answer.js` | Query result to words |
+| `js/charts.js` | Bars, columns, pies |
+| `js/app.js` | Views, routing, filter dialog |
