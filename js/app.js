@@ -436,7 +436,7 @@
     ({ cases: renderCases, charts: renderCharts, ask: renderAsk })[state.view]();
     if (lastView !== state.view) { if (lastView && !(state.view === "cases" && !state.id)) scrollTo(0, 0); lastView = state.view; }
     const c = state.view === "cases" && state.id && engine.caseById(state.id);
-    document.title = (c ? `${words.titleOf(c)}, ${words.placeOf(c)}` : { cases: "Cases", charts: "Charts", ask: state.q || "Ask" }[state.view]) + " | Homicides at Houses of Worship";
+    document.title = (c ? `${words.titleOf(c)}, ${words.placeOf(c)}` : { cases: "Cases", charts: "Charts", ask: state.q || "Ask" }[state.view]) + " | VPP House of Worship Data Dashboard";
   }
   function onNavigate() {
     const next = fromHash();

@@ -1,4 +1,4 @@
-# Homicides at Houses of Worship
+# VPP House of Worship Data Dashboard
 
 A static site for exploring the Violence Project's House of Worship database: 399 cases, 2000–2025.
 
@@ -16,7 +16,7 @@ Open `index.html`, or serve the folder:
 
 ## Publish it
 
-Every push to `main` runs the tests and, if they pass, deploys to GitHub Pages: <https://josephsommer.github.io/church-attacks-viewer/>. The workflow is `.github/workflows/deploy.yml`.
+Every push to `main` runs the tests and, if they pass, deploys to GitHub Pages: <https://josephsommer.github.io/vpp-house-of-worship-data-dashboard/>. The workflow is `.github/workflows/deploy.yml`.
 
 To host it elsewhere, upload `index.html`, `css/` and `js/` to any static host. The spreadsheet, `tools/` and `tests/` are not needed there.
 
