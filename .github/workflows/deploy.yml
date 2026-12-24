@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -18,13 +18,21 @@ jobs:
         with:
           node-version: 24
       - run: node --test "tests/*.test.js"
+      # Only what the site needs: no spreadsheet, tools or tests.
+      - run: |
+          mkdir _site
+          cp -r index.html css js _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
+  # A separate job on purpose: deploying in the same job as the upload can run
+  # before GitHub lists the new artifact, and fails with "No artifacts found".
   deploy:
-    needs: test
+    needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
@@ -35,14 +43,5 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
-      # Only what the site needs: no spreadsheet, tools or tests.
-      - run: |
-          mkdir _site
-          cp -r index.html css js _site/
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
