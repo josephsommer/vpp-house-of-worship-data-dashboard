@@ -16,7 +16,9 @@ Open `index.html`, or serve the folder:
 
 ## Publish it
 
-Upload `index.html`, `css/` and `js/` to any static host (GitHub Pages, Netlify, S3). The spreadsheet, `tools/` and `tests/` are not needed there.
+Every push to `main` runs the tests and, if they pass, deploys to GitHub Pages: <https://josephsommer.github.io/church-attacks-viewer/>. The workflow is `.github/workflows/deploy.yml`.
+
+To host it elsewhere, upload `index.html`, `css/` and `js/` to any static host. The spreadsheet, `tools/` and `tests/` are not needed there.
 
 ## Update the data
 
