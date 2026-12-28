@@ -3,10 +3,13 @@
 //   #/cases/234?f=state~in~TX&s=words&sort=-killed
 //   #/charts?f=...&by=weapon&m=cases&c=pie&hide=1
 //   #/ask?q=...
+// Any of them can carry tied=1: leave out cases with no tie to the house of worship.
 (function () {
-  const engine = Engine.createEngine(CASE_DATA);
-  const parser = NLQ.createParser(engine);
-  const words = Wording.createWording(engine);
+  const everyCase = Engine.createEngine(CASE_DATA);
+  const tiedCases = everyCase.withoutIncidental();
+  const parser = NLQ.createParser(everyCase); // a question reads the same whichever cases are counted
+  const wording = new Map([everyCase, tiedCases].map((e) => [e, Wording.createWording(e)]));
+  let engine = everyCase, words = wording.get(engine); // follow state.tied; set in render()
   const { fmt, pct, plural } = Wording;
   const { h } = Charts;
   const main = document.getElementById("main");
@@ -21,7 +24,7 @@
   const groupable = engine.fields.filter((f) => f.type === "cat" || f.type === "flag" || ["year", "killed", "injured"].includes(f.key));
   const filterable = engine.fields.filter((f) => !/Band$/.test(f.key));
 
-  const defaults = { view: "cases", id: null, filters: [], search: "", sort: "-date", by: "situation", m: "cases", c: "bar", hide: false, q: "" };
+  const defaults = { view: "cases", id: null, filters: [], search: "", sort: "-date", by: "situation", m: "cases", c: "bar", hide: false, q: "", tied: false };
   let state = { ...defaults };
 
   // --- URL ------------------------------------------------------------------------
@@ -51,6 +54,7 @@
         if (s.hide) p.set("hide", "1");
       }
     }
+    if (s.tied) p.set("tied", "1");
     const qs = p.toString();
     return `#/${s.view}${s.view === "cases" && s.id ? "/" + s.id : ""}${qs ? "?" + qs : ""}`;
   }
@@ -60,7 +64,8 @@
     const p = new URLSearchParams(qs);
     const pick = (k, ok, d) => (ok(p.get(k)) ? p.get(k) : d);
     const next = { ...state, view: ["cases", "charts", "ask"].includes(view) ? view : "cases" };
-    next.id = next.view === "cases" && engine.caseById(id) ? Number(id) : null;
+    next.tied = p.get("tied") === "1";
+    next.id = next.view === "cases" && everyCase.caseById(id) ? Number(id) : null;
     if (next.view === "ask") next.q = p.get("q") || "";
     else {
       next.filters = p.getAll("f").map(decodeFilter).filter(Boolean);
@@ -163,7 +168,8 @@
         parts.push(h("label", {}, "Contains", h("input", { type: "text", id: "txt", value: now ? now.v : "" })));
         read = () => { const v = clean(dialog.querySelector("#txt").value).trim(); return v ? { f: k, op: "text", v } : null; };
       } else {
-        const vals = engine.values(k);
+        const counts = new Map(engine.values(k).map((x) => [x.value, x.count]));
+        const vals = everyCase.values(k).map(({ value }) => ({ value, count: counts.get(value) || 0 }));
         const on = (v) => !!now && now.v.includes(String(v)) !== (now.op === "notin");
         const items = vals.map(({ value, count }) => h("label", { class: "check" }, h("input", { type: "checkbox", value: String(value), checked: on(value) }),
           h("span", {}, words.valueLabel(k, value)), h("span", { class: "num muted" }, fmt(count))));
@@ -221,7 +227,7 @@
     if (main.firstChild !== ui.root) main.replaceChildren(ui.root);
     if (document.activeElement !== ui.search && ui.search.value !== state.search) ui.search.value = state.search;
     ui.sort.value = state.sort;
-    const key = JSON.stringify([state.filters, state.search, state.sort]);
+    const key = JSON.stringify([state.filters, state.search, state.sort, state.tied]);
     if (ui.key !== key) {
       ui.key = key;
       const rows = engine.match(allFilters());
@@ -234,7 +240,7 @@
     }
     const wasOpen = ui.root.classList.contains("open");
     ui.root.classList.toggle("open", !!state.id);
-    const c = state.id ? engine.caseById(state.id) : wide.matches && ui.order[0] && ui.order[0].c;
+    const c = state.id ? everyCase.caseById(state.id) : wide.matches && ui.order[0] && ui.order[0].c;
     ui.list.querySelectorAll("[aria-current]").forEach((el) => el.removeAttribute("aria-current"));
     if (c) {
       const card = ui.list.querySelector(`[data-id="${c.id}"]`);
@@ -258,6 +264,7 @@
         i >= 0 && h("span", { class: "muted small" }, `${fmt(i + 1)} of ${fmt(order.length)}`), step(-1, "Previous"), step(1, "Next")),
       h("header", {}, h("h2", {}, words.titleOf(c)), h("p", { class: "muted" }, [c.address, words.placeOf(c)].filter(Boolean).join(", "), ` · ${c.weekday === Engine.BLANK ? "" : c.weekday + ", "}${words.dateOf(c)}`)),
       h("dl", { class: "facts key" }, fact("Killed", fmt(c.killed)), fact("Injured", fmt(c.injured)), fact("Weapon", words.valueLabel("weapon", c.weapon)), fact("Situation", c.situation), fact("Outcome", c.outcome)),
+      c.incidental && h("p", { class: "aside" }, `${INCIDENTAL[c.incidental].one} ${state.tied ? "It is left out of the list and totals while the switch above is on." : "The switch above leaves cases like this out."}`),
       !c.description.includes(c.summary) && h("p", { class: "lead" }, c.summary),
       h("section", {}, h("h3", {}, "What happened"), c.description.split(/\n+/).map((p) => h("p", {}, p))),
       h("section", {}, h("h3", {}, c.victims.length === 1 ? "Victim" : `Victims (${c.victims.length})`),
@@ -304,7 +311,7 @@
       label: (k) => words.valueLabel(by, k), short: shortLabel(by),
       amount: (n) => words.amount(n, measure),
       share: res.additive ? (n) => pct(n, res.sum) : null,
-      fixedOrder: engine.values(by).map((x) => x.value).filter((v) => !Engine.UNKNOWN.has(v)),
+      fixedOrder: everyCase.values(by).map((x) => x.value).filter((v) => !Engine.UNKNOWN.has(v)),
       pick: pick && ((k) => {
         const keys = [].concat(k).map(String);
         const search = filters === allFiltersNow ? state.search : "";
@@ -423,14 +430,44 @@
     return out;
   }
 
+  // --- Which cases count ---------------------------------------------------------------
+  const INCIDENTAL = {
+    location: { one: "The record shows no tie between this case and the house of worship beyond where it happened.",
+      many: "The place was only the setting", eg: "such as a robbery, drug deal or argument in the parking lot between people with no known link to it" },
+    elsewhere: { one: "In this case a body was left here, or the violence began or took place somewhere else. Nothing on record shows an attack on the house of worship itself.",
+      many: "A body was left there, or the violence began or took place elsewhere", eg: "with no record of an attack on the house of worship itself" },
+    unsolved: { one: "No attacker has been identified in this case, and no link between the victim and the house of worship is known.",
+      many: "Too little is known", eg: "no attacker identified, and no known link between the victim and the house of worship" },
+  };
+  const scope = (() => {
+    const n = (why) => everyCase.cases.filter((c) => c.incidental === why).length;
+    const box = h("input", { type: "checkbox", id: "tied", onchange: () => go({ tied: box.checked }) });
+    const count = h("span", { class: "muted small", role: "status" });
+    document.getElementById("scope").append(
+      h("label", { class: "check" }, box, h("span", {}, "Hide cases not tied to the house of worship")), count,
+      h("details", {}, h("summary", {}, "What does this hide?"), h("div", { class: "scope-help" },
+        h("p", {}, "The database lists every killing on or near the grounds of a house of worship. In some, the place had nothing to do with it. This switch leaves those out of every list, chart and answer:"),
+        h("ul", {}, Object.entries(INCIDENTAL).map(([k, x]) => h("li", {}, h("strong", {}, `${x.many} (${n(k)} cases)`), `: ${x.eg}.`))),
+        h("p", {}, "Everything else stays, including any case where the building was in use, the violence was inside, or someone involved was there because of it. These are judgments made for this site from each case write-up, not part of the original database."))));
+    return () => {
+      box.checked = state.tied;
+      const hidden = everyCase.cases.length - tiedCases.cases.length;
+      count.textContent = state.tied ? `${hidden} of ${everyCase.cases.length} cases hidden` : "";
+    };
+  })();
+
   // --- Router ----------------------------------------------------------------------------
   let lastView = null;
   function render() {
     Charts.hideTip();
+    engine = state.tied ? tiedCases : everyCase;
+    words = wording.get(engine);
+    scope();
+    document.querySelector("h1 a").href = toHash({ ...defaults, tied: state.tied });
     document.querySelectorAll("nav [data-view]").forEach((a) => {
       if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       // Filters follow you between Cases and Charts
-      if (a.dataset.view !== "ask") a.href = toHash({ ...state, view: a.dataset.view, id: null });
+      a.href = toHash({ ...state, view: a.dataset.view, id: null, q: "" });
     });
     document.body.dataset.view = state.view;
     ({ cases: renderCases, charts: renderCharts, ask: renderAsk })[state.view]();

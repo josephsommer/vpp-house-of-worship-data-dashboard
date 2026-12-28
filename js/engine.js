@@ -159,6 +159,8 @@
     }
 
     return { data, fields, byKey, cases, match, aggregate, values, haystack, textRe, isOrdered, levelOf, avgField, valueOf,
+      // The same engine without the cases that have no tie to the house of worship.
+      withoutIncidental: () => createEngine({ ...data, cases: data.cases.filter((c) => !c.incidental) }),
       caseById: (id) => cases.find((c) => c.id === Number(id)) };
   }
 

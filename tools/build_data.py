@@ -8,6 +8,7 @@ The site never reads the workbook itself; re-run this whenever it changes.
 Anything the script had to repair or could not trust is printed at the end.
 """
 import collections
+import csv
 import datetime as dt
 import json
 import re
@@ -184,6 +185,10 @@ ORDER = {
     "weaponWhen": ["0 - 6 months prior", "1 - 3 years prior", "3 - 5 years prior", "5+ years prior", "N/A"],
 }
 
+# Cases set aside by the site's "Hide cases not tied to the house of worship" switch.
+INCIDENTAL = ROOT / "tools" / "incidental_cases.csv"
+REASONS = {"location", "elsewhere", "unsolved"}
+
 notes = []
 
 
@@ -324,6 +329,16 @@ def main():
             notes.append(f"case {c['id']}: injuries {c['injured']} != shooting {c['shotInjured']} + other {c['otherInjured']}")
         if "lat" not in c:
             notes.append(f"case {c['id']}: no coordinates")
+
+    # The list was made by reading each case, so check it still points at the same ones.
+    with INCIDENTAL.open(encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            cid, reason = int(row["id"]), row["reason"].strip()
+            if reason not in REASONS:
+                sys.exit(f"{INCIDENTAL.name}: case {cid} has reason {reason!r}; use one of {sorted(REASONS)}")
+            if cid not in cases or norm(cases[cid]["name"]) != norm(row["name"]):
+                sys.exit(f"{INCIDENTAL.name}: case {cid} is not {row['name']!r} in this workbook. Were cases renumbered?")
+            cases[cid]["incidental"] = reason
 
     # Codebook definitions, by tab
     help_ = collections.defaultdict(dict)

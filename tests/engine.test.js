@@ -39,3 +39,14 @@ test("text search matches word starts and survives odd input", () => {
   assert.equal(hit("arsonage"), 0);
   assert.equal(hit("(((zzz"), 0);
 });
+
+test("the switch hides only cases with no tie to the house of worship", () => {
+  const tied = e.withoutIncidental();
+  const has = (id) => !!tied.caseById(id);
+  assert.equal(tied.cases.length + e.cases.filter((c) => c.incidental).length, e.cases.length);
+  // Dumping ground; off-hours meetup; killed elsewhere; nobody identified
+  for (const id of [391, 385, 222, 287]) assert.ok(!has(id), `case ${id} should be hidden`);
+  // Coded with no known link, but the write-up shows one: volunteering, unloading for band practice, during Mass
+  for (const id of [333, 56, 27]) assert.ok(has(id), `case ${id} should stay`);
+  for (const c of e.cases.filter((x) => x.situation === "Ideological")) assert.ok(has(c.id), `case ${c.id} should stay`);
+});

@@ -1,0 +1,184 @@
+﻿id,reason,date,name,city,state
+4,location,2001-02-02,Barker Heights Baptist,Ashville,NC
+8,location,2001-06-05,First Baptist Church,Merritt Island,FL
+9,unsolved,2001-07-26,Holy Pathway Missionary Baptist Church,Los Angeles,CA
+11,location,2001-12-28,,Poland,IN
+14,location,2002-05-02,Vietnamese Catholic Church,Not recorded,MS
+15,location,2002-05-21,First Presbyterian Church,Chester,NY
+17,location,2002-06-18,St. Paul's Missionary Baptist Church,Joliet,IL
+18,unsolved,2002-07-05,Grace Church,Kingwood,TX
+20,location,2002-08-23,Church of Christ,Stockton,CA
+21,location,2002-10-10,The Church of Jesus Christ of Latter-day Saints,Fielding,UT
+24,location,2003-01-01,St. Francis of Assisi Roman Catholic Church,Fillmore,CA
+26,location,2003-03-29,Hampton Memorial United Methodist Church,Millington,TN
+28,location,2003-04-17,Van Riper Ellise Broadway Baptist Church,Fair Lawn,NJ
+32,elsewhere,2003-09-06,The Church of Jesus Christ of Latter-day Saints,Taos,NM
+37,elsewhere,2004-02-01,Central Church of Christ,Sarasota,FL
+39,location,2004-04-19,Central Christian Church,Mesa,AZ
+41,location,2004-10-31,The Church of Jesus Christ of Latter-day Saints,Pascagoula,MS
+42,location,2004-11-26,St. Thomas Aquinas Church,Newark,NJ
+44,elsewhere,2005-01-24,Way of the Cross Gospel Ministries,Dayton,OH
+55,elsewhere,2006-04-02,St. Mark's Ministries,Houston,TX
+59,location,2006-06-03,Lantana Church of Christ,Crossville,TN
+62,unsolved,2006-09-01,Cathedral of Christ Church,Fairmount Heights,MD
+65,location,2006-12-26,Central Presbyterian Church,Norristown,PA
+69,elsewhere,2007-01-21,Christ Covenant Church,La Crosse,WI
+70,elsewhere,2007-03-01,West-Frayser Baptist Church,Memphis,TN
+77,location,2007-10-18,Star of Bethlehem Church,London,KY
+80,unsolved,2008-01-12,St. Mark's Lutheran Church,San Francisco,CA
+82,location,2008-03-01,Kentwood Community Church,Kentwood,MI
+83,location,2008-03-19,St. Therese of Lisieux Catholic Church,Shelby Township,MI
+87,unsolved,2008-10-08,Christ Church Lutheran,Las Vegas,NV
+88,location,2008-10-25,Tusculum Hills Baptist Church,Nashville,TN
+97,location,2009-08-15,Church of Jesus Christ Farview Restoration Branch,Independence,MO
+99,elsewhere,2009-09-04,Trinity Baptist Church,Florence,SC
+106,location,2010-02-17,Lighthouse Christian Center,Eufaula,OK
+112,elsewhere,2010-09-19,Civic Heights Church of God in Christ,Flint,MI
+115,location,2010-11-10,The Center for Spiritual Living,Riverside,CA
+118,elsewhere,2011-03-06,First Baptist Church,Port Gibson,MS
+119,unsolved,2011-03-10,Hopewell Baptist Church,St. Louis,MO
+121,location,2011-05-04,Church of St. Bridget of Minneapolis,Minneapolis,MN
+122,location,2011-07-20,Glen Rose Baptist Church,Malvern,AR
+124,location,2011-08-30,Open Bible Fellowship Church,Tulsa,OK
+130,location,2012-02-09,Precious Blood Catholic Church,Culpeper,VA
+131,unsolved,2012-02-18,Heatherwood Baptist Church,Atlanta,GA
+132,elsewhere,2012-04-28,Los Altos Methodist Church,Long Beach,CA
+137,elsewhere,2012-05-25,God’s House of Deliverance Church,Greensboro,NC
+139,location,2012-07-31,Pleasant Valley Holiness Church,Stilwell,OK
+141,location,2012-08-16,Christ the King Catholic Church,Tampa,FL
+143,elsewhere,2012-08-24,Greater Bethlehem Temple Church,Jackson,MS
+150,unsolved,2013-01-12,Shindler Drive Baptist Church,Jacksonville,FL
+155,location,2013-04-27,First Baptist Hilltop Church,Frostproof,FL
+156,unsolved,2013-05-01,Church of Jesus Christ,Wynne,AR
+158,elsewhere,2013-06-03,University Church of God in Christ,Des Moines,IA
+164,location,2013-09-08,Assembly of God,Benton City,WA
+174,location,2014-04-18,Mount Ararat Baptist Church,Pittsburgh,PA
+176,location,2014-04-28,Welborn Baptist Church,Kansas City,KS
+177,location,2014-05-21,New Divine Outreach Ministry Church,New Orleans,LA
+180,location,2014-08-27,Grace Church of Evergreen,San Jose,CA
+181,location,2014-10-14,First Baptist Church of Lincoln Gardens,East Franklin,NJ
+183,unsolved,2014-11-02,Living Waters Christian Fellowship,Newport News,VA
+184,location,2014-11-05,Life Fellowship Church,Kennedale,TX
+185,location,2014-11-16,Spring Woods Baptist Church,Houston,TX
+191,location,2015-03-29,Smokemont Baptist Church,Cherokee,NC
+192,location,2015-06-04,Jerusalem Missionary Baptist Church,Fort Mill,SC
+193,location,2015-06-11,Berean Seventh Day Adventist Church,Baton Rouge,LA
+196,location,2015-08-15,Grace Church of the Nazarene,Kansas City,MO
+197,location,2015-08-18,St. Luke's Catholic Church,SE Washington,DC
+198,location,2015-09-05,First Presbyterian Church,Cedar Rapids,IA
+203,location,2016-06-26,Westside Free Will Baptist Church,Kinston,NC
+206,unsolved,2016-08-20,Our Lady of Mount Carmel Catholic Church,San Antonio,TX
+207,location,2016-08-28,Central Community Church,Riverside,CA
+208,location,2016-08-30,Community of Christ,Louisville,KY
+209,location,2016-09-09,New Antioch Church,Hillsboro,AL
+210,location,2016-09-16,Hosanna Assembly of God,San Antonio,TX
+211,location,2016-09-29,Lakeside Community Church,Alto,MI
+212,elsewhere,2016-10-17,Norwood Church of Christ,Knoxville,TN
+214,location,2016-11-12,Central Presbyterian Church,Zanesville,OH
+216,unsolved,2017-01-04,Consolation Baptist Church,Cincinnati,OH
+218,location,2017-03-04,Metropolitan African American Baptist Church,Richmond,VA
+219,unsolved,2017-03-27,Our Lady of the Miraculous Medal Catholic Church,Montebello,CA
+220,location,2017-04-19,Pentecostal Church of God,Columbus,GA
+221,unsolved,2017-05-21,Zion Lutheran Church,Des Moines,IA
+222,elsewhere,2017-05-28,Greater Ebenezer Baptist Church,Knoxville,TN
+224,location,2017-07-16,Faith Pointe Church,Hot Springs,AR
+228,location,2017-09-05,Riverside Baptist Church,Widener,AR
+230,elsewhere,2017-09-29,St Thomas AME Zion Church,Norfolk,VA
+232,unsolved,2017-11-03,Macedonia Baptist Church,Newport News,VA
+235,location,2017-11-27,Harrison Chapel Baptist Church,Springhill,LA
+236,elsewhere,2018-02-02,Newell Baptist Church,Charlotte,NC
+238,unsolved,2018-02-19,Big Miller Grove Baptist Church,Stonecrest,GA
+240,location,2018-03-27,Covenant Kingdom Baptist Church,Little Rock,AR
+242,location,2018-05-10,Unity Missionary Baptist Church,Hopkins,SC
+243,elsewhere,2018-07-11,The Church of Jesus Christ of Latter-day Saints,Phoenix,AZ
+245,location,2018-07-28,Bethany Lutheran Church,Altoona,PA
+247,elsewhere,2018-09-17,Broadway Christian Church,Cleveland,OH
+248,location,2018-09-18,Ferry Ave United Methodist Church,Camden,NJ
+249,unsolved,2018-09-19,St. Andrew the Apostle Catholic Church,Indianapolis,IN
+250,location,2018-09-20,Second Baptist Church,Los Angeles,CA
+251,location,2018-10-08,Christ Church United Methodist,Tucson,AZ
+258,location,2019-01-31,Grace Lutheran Church,Richmond,CA
+259,unsolved,2019-02-13,Family Life Church,Amarillo,TX
+260,location,2019-03-29,Redeemer Lutheran Church,Milwaukee,WI
+262,unsolved,2019-05-12,Basilica of The Immaculate Conception,Jacksonville,FL
+263,unsolved,2019-05-24,Hot Metal Bridge Faith Community Church,Pittsburgh,PA
+264,location,2019-06-01,Bethel Baptist Church,Ellicott City,MD
+265,unsolved,2019-06-07,Greater Lewis Street Missionary Baptist Church,Memphis,TN
+266,location,2019-06-15,Church of God Pentecostal,Prichard,AL
+267,unsolved,2019-07-09,Evangel Church,Kansas City,MO
+268,location,2019-08-06,Sheffield Family Life Center,Kansas City,MO
+269,elsewhere,2019-09-04,St. Mark's Evangelical Lutheran Church,Baltimore,MD
+272,unsolved,2019-10-29,Shepherd's House United Methodist Church,Durham,NC
+275,location,2019-11-05,Sunrise Church,Colorado Springs,CO
+276,elsewhere,2019-12-09,The Church of Jesus Christ of Latter-day Saints,West Valley City,UT
+278,location,2019-12-23,Lord of Life Lutheran Church,Bluffton,SC
+281,location,2020-01-09,The Church of Jesus Christ of Latter-day Saints,Ogden,UT
+282,location,2020-01-26,True Gospel Baptist Church,Stuart,VA
+285,location,2020-06-15,Bethel AME Church,Tallahassee,FL
+287,unsolved,2020-06-23,North Jax Baptist Church,Jacksonville,FL
+288,location,2020-07-11,Macedonia Baptist Church,Griffin,GA
+289,location,2020-07-24,Miller Evangelical Christian Union Church,Brooklyn,NY
+291,location,2020-10-01,The Historic Behoboth Church of God,Baltimore,MD
+293,location,2020-11-29,Bethany Baptist Church,Myakka City,FL
+294,unsolved,2020-12-21,New Horizon Baptist Church,Louisville,KY
+297,location,2021-01-16,Berman Church of Christ,Harrison,AR
+298,location,2021-02-01,1009 N Ash St. (Abandoned Church),Wichita,KS
+299,location,2021-03-09,The Church of Jesus Christ of Latter-day Saints,Salt Lake City,UT
+300,unsolved,2021-03-12,Power Source Christian Center Church,Houston,TX
+304,location,2021-06-19,St. Anthony of Padua Roman Catholic Church,Bronx,NY
+305,elsewhere,2021-08-31,Coastal Community Church,Conway,SC
+308,unsolved,2021-10-12,Camp Boothe Church of God of Prophecy,Bibb County,AL
+310,location,2021-11-19,Lake Wildwood Baptist Church,Macon,GA
+312,location,2022-02-03,Parkview Baptist Church,Greater Landover,MD
+314,unsolved,2022-02-17,Shiloh Baptist Church of Orlando,Orlando,FL
+317,location,2022-04-06,New Covenant Worship Center,Fort Wayne,IN
+318,location,2022-04-16,Bethel Nondenominational Church,St. Louis,MO
+321,location,2022-05-20,Christview Christian Church,Tulsa,OK
+322,location,2022-05-30,Cathedral of St. Matthew the Apostle,Washington,DC
+326,location,2022-07-05,First St Paul Missionary Baptist Church,Rustburg,VA
+327,unsolved,2022-08-01,Metropolitan Baptist Church,Memphis,TN
+328,elsewhere,2022-08-17,Corona Church of Christ,Corona,CA
+329,location,2022-09-17,House of Prayer Church of God,Bay Shore,NY
+331,unsolved,2022-10-01,Lindsay Street Baptist Church,Atlanta,GA
+332,unsolved,2022-10-15,United Methodist Church of the Resurrection,Blue Springs,MO
+335,location,2022-11-25,Nashville New Life Seventh-day Adventist Church,Nashville,TN
+337,location,2022-12-27,Redemption Church,Jacksonville,FL
+338,elsewhere,2023-01-10,1400 block of Gold Ave (Abandoned Church),Memphis,TN
+340,unsolved,2023-02-10,First Presbyterian Church,Mount Vernon,NY
+342,location,2023-02-15,Power & Light Church of Gary,Gary,IN
+343,location,2023-02-20,Victory Church,Bloomington,IL
+344,elsewhere,2023-03-26,Hepzibah Baptist Church,Bridgeport,WV
+345,elsewhere,2023-04-01,Tabor United Methodist Church,Easley,SC
+347,unsolved,2023-04-21,St. Cecilia's SSPX Church,Memphis,TN
+349,location,2023-06-06,Calvary United Methodist Church,Uniontown,PA
+350,location,2023-06-13,Grace Lutheran Church,Kenosha,WI
+351,location,2023-06-22,Southwest Heights Church,Albuquerque,NM
+352,elsewhere,2023-06-23,Sunnyside Baptist Church,Hampton,GA
+354,elsewhere,2023-07-26,Mount Zion Methodist Church,Atlanta,GA
+355,unsolved,2023-07-29,Trinity Lutheran Church,Oakland,CA
+356,elsewhere,2023-08-01,Ferguson Church of The Nazarene,Ferguson,MO
+357,location,2023-08-01,Good Hope Baptist Church,East Augusta,GA
+360,location,2023-09-09,Ambassador for Christ Life Changing Church,Charlotte,NC
+361,elsewhere,2023-09-26,Centreville Church of Christ,Cahokia Heights,IL
+363,elsewhere,2023-10-28,Inspiration Bible Church,Tacoma,WA
+364,location,2023-11-06,Moran Park Church,Holland,MI
+365,location,2023-11-08,Living Faith Global Methodist Church,Omaha,NE
+367,elsewhere,2023-11-13,St. Zachary Church,Des Plaines,IL
+368,unsolved,2023-11-22,Midtown Parish United Methodist Church,Philadelphia,PA
+369,location,2023-11-22,Cornerstone Bible Church,Tucson,AZ
+370,unsolved,2023-11-23,Arlington United Methodist Church,Akron,OH
+371,location,2023-12-06,"First Pentecostal Church of Wichita, KS",Wichita,KS
+373,location,2023-12-11,Druid Hills Presbyterian Church,Atlanta,GA
+376,unsolved,2024-06-24,Dayspring Pentecostal Church,Kansas City,MO
+377,elsewhere,2024-07-13,Minneapolis Believers-Christ Church,Minneapolis,MN
+379,location,2024-10-04,First Regular Baptist Church,Kansas City,MO
+380,location,2024-11-15,New Disciples Worship Center,Boynton Beach,FL
+381,unsolved,2025-02-01,,Kansas City,MO
+382,location,2025-03-14,St. Luke's Lutheran Church,Sacramento,CA
+385,location,2025-04-12,St. Mark United Methodist Church,Greenville,SC
+386,unsolved,2025-05-18,Eglise Evangelique Haitienne Church,Fort Lauderdale,FL
+388,location,2025-06-04,St. Anthony’s Catholic Church,Oxnard,CA
+391,elsewhere,2025-07-22,Cannon United Methodist Church,Snellville,GA
+394,unsolved,2025-08-01,TGTU Full Armor of God Ministries Int. House of Deliverance,Philadelphia,PA
+398,unsolved,2025-11-02,Dominion Outreach Ministries,Marion,AR
+399,elsewhere,2025-12-12,God's Throne Baptist Church,Stockton,CA

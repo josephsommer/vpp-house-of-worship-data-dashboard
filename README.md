@@ -6,6 +6,8 @@ A static site for exploring the Violence Project's House of Worship database: 39
 - **Charts**: bar and pie charts of cases, people killed, people injured, or averages, by any coded field. Click a bar or slice to see its cases.
 - **Ask**: plain-English questions, such as "which states had the most shootings since 2015".
 
+A switch at the top of every view, **Hide cases not tied to the house of worship**, leaves out the 183 cases where the place was only the setting, where the violence happened elsewhere, or where too little is known. It is off by default, and links remember it.
+
 Everything runs in the browser. There is no server, build step, framework or network call.
 
 ## Run it
@@ -28,6 +30,16 @@ The site reads `js/data.js`, generated from the workbook:
     python tools/build_data.py
 
 The script stops if a column is missing, and lists anything in the workbook that looked wrong. New columns need a line in its field list.
+
+## Choose which cases the switch hides
+
+`tools/incidental_cases.csv` lists them, one per row, and opens in Excel. Add or delete rows, then run `build_data.py` again. `reason` is one of:
+
+- `location`: the place was only the setting, such as a robbery or drug deal in the parking lot.
+- `elsewhere`: a body was left there, or the violence began or took place somewhere else.
+- `unsolved`: no attacker identified, and no known link between the victim and the place.
+
+The list was made for this site by reading the case write-ups; it is not part of the original database. A case stays in if the building was in use, the violence was inside, or someone involved was there because of it. New cases are never hidden until they are added to the list. The script stops if an id and name no longer match the workbook.
 
 ## How Ask works
 
