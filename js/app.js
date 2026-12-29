@@ -300,6 +300,7 @@
           `${c.killed} killed`,
           c.injured ? `${c.injured} injured` : null,
           c.weapon === "Unknown" ? null : words.valueLabel("weapon", c.weapon),
+          c.incidental ? "Unknown link" : null
         ]
           .filter(Boolean)
           .join(" · ")
@@ -719,16 +720,6 @@
         fact("Situation", c.situation),
         fact("Outcome", c.outcome)
       ),
-      c.incidental &&
-        h(
-          "p",
-          { class: "aside" },
-          `${INCIDENTAL[c.incidental].one} ${
-            state.tied
-              ? "It is left out of the list and totals while the switch above is on."
-              : "The switch above leaves cases like this out."
-          }`
-        ),
       !c.description.includes(c.summary) &&
         h("p", { class: "lead" }, c.summary),
       h(
@@ -1439,18 +1430,18 @@
   const INCIDENTAL = {
     location: {
       one: "The record shows no tie between this case and the house of worship beyond where it happened.",
-      many: "The place was only the setting",
-      eg: "such as a robbery, drug deal or argument in the parking lot between people with no known link to it",
+      many: "The location was incidental",
+      eg: "A robbery or argument in the parking lot between people with no known link to the house of worship.",
     },
     elsewhere: {
       one: "In this case a body was left here, or the violence began or took place somewhere else. Nothing on record shows an attack on the house of worship itself.",
-      many: "A body was left there, or the violence began or took place elsewhere",
+      many: "A body was left there, or the violence began elsewhere",
       eg: "with no record of an attack on the house of worship itself",
     },
     unsolved: {
-      one: "No attacker has been identified in this case, and no link between the victim and the house of worship is known.",
-      many: "Too little is known",
-      eg: "no attacker identified, and no known link between the victim and the house of worship",
+      one: "No attacker has been identified in this case, no link between the victim and the house of worship is known.",
+      many: "Not enough is known",
+      eg: "no attacker identified, and the case records no known link between the victim and the house of worship",
     },
   };
   const scope = (() => {
@@ -1480,7 +1471,7 @@
           h(
             "p",
             {},
-            "The database lists every killing on or near the grounds of a house of worship. In some, the place had nothing to do with it. This switch leaves those out of every list, chart and answer:"
+            "The data lists every homicide discovered on or near the grounds of a house of worship. In many of these cases the location is incidental. This toggle filters out these cases to focus the data set on cases that targeted the building and its people."
           ),
           h(
             "ul",
@@ -1497,7 +1488,7 @@
           h(
             "p",
             {},
-            "Everything else stays, including any case where the building was in use, the violence was inside, or someone involved was there because of it. These are judgments made for this site from each case write-up, not part of the original database."
+            "This filter is made for this site and does not reflect any categorization in the original data set."
           )
         )
       )
