@@ -261,5 +261,17 @@
     };
   }
 
-  globalThis.Engine = { createEngine, NONE, BLANK, UNKNOWN };
+  // Congregations in the 2020 U.S. Religion Census (cited on the Discussion tab).
+  const CONGREGATIONS = 356910;
+  // Each case is a different place, so cases stand in for congregations affected.
+  function congregationRate(cases, years) {
+    const per100k = (cases / CONGREGATIONS) * 100000;
+    return {
+      per100k,
+      perYear: per100k / years,
+      oneIn: Math.round(CONGREGATIONS / cases),
+    };
+  }
+
+  globalThis.Engine = { createEngine, congregationRate, CONGREGATIONS, NONE, BLANK, UNKNOWN };
 })();

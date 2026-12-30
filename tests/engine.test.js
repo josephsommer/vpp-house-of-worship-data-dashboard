@@ -50,3 +50,15 @@ test("the switch hides only cases with no tie to the house of worship", () => {
   for (const id of [333, 56, 27]) assert.ok(has(id), `case ${id} should stay`);
   for (const c of e.cases.filter((x) => x.situation === "Ideological")) assert.ok(has(c.id), `case ${c.id} should stay`);
 });
+
+test("the congregation rate divides cases by the census count", () => {
+  const r = Engine.congregationRate(399, 26);
+  assert.equal(r.per100k.toFixed(1), "111.8");
+  assert.equal(r.perYear.toFixed(1), "4.3");
+  assert.equal(r.oneIn, 895);
+});
+
+test("no two cases share an address, so a case can stand for a congregation", () => {
+  const seen = e.cases.filter((c) => c.address).map((c) => `${c.address}|${c.city}|${c.state}`.toLowerCase());
+  assert.equal(new Set(seen).size, seen.length);
+});

@@ -3,6 +3,7 @@
 //   #/cases/234?f=state~in~TX&s=words&sort=-killed
 //   #/charts?f=...&by=weapon&m=cases&c=pie&hide=1
 //   #/ask?q=...
+//   #/discussion
 // Any of them can carry tied=1: leave out cases with no tie to the house of worship.
 (function () {
   const everyCase = Engine.createEngine(CASE_DATA);
@@ -118,7 +119,7 @@
     const p = new URLSearchParams();
     if (s.view === "ask") {
       if (s.q) p.set("q", s.q);
-    } else {
+    } else if (s.view !== "discussion") {
       s.filters.forEach((x) => p.append("f", encodeFilter(x)));
       if (s.search) p.set("s", s.search);
       if (s.view === "cases" && s.sort !== defaults.sort) p.set("sort", s.sort);
@@ -142,13 +143,13 @@
     const pick = (k, ok, d) => (ok(p.get(k)) ? p.get(k) : d);
     const next = {
       ...state,
-      view: ["cases", "charts", "ask"].includes(view) ? view : "cases",
+      view: ["cases", "charts", "ask", "discussion"].includes(view) ? view : "cases",
     };
     next.tied = p.get("tied") === "1";
     next.id =
       next.view === "cases" && everyCase.caseById(id) ? Number(id) : null;
     if (next.view === "ask") next.q = p.get("q") || "";
-    else {
+    else if (next.view !== "discussion") {
       next.filters = p.getAll("f").map(decodeFilter).filter(Boolean);
       next.search = p.get("s") || "";
       if (next.view === "cases")
@@ -1502,6 +1503,70 @@
     };
   })();
 
+  // --- Discussion ------------------------------------------------------------------------
+  function renderDiscussion() {
+    const years = everyCase.cases.map((c) => c.year);
+    const from = Math.min(...years),
+      to = Math.max(...years);
+    const n = engine.cases.length;
+    const r = Engine.congregationRate(n, to - from + 1);
+    main.replaceChildren(
+      h(
+        "div",
+        { class: "page discussion" },
+        h(
+          "section",
+          { class: "panel" },
+          h("h2", {}, "How many congregations are affected by homicide?"),
+          h(
+            "p",
+            { class: "headline" },
+            `${r.per100k.toFixed(1)} per 100,000 US congregations`
+          ),
+          h(
+            "p",
+            {},
+            `were affected by homicide in ${from}–${to}: ${fmt(
+              n
+            )} cases, or about 1 in ${fmt(r.oneIn)}. That is ${r.perYear.toFixed(
+              1
+            )} per 100,000 a year.`
+          ),
+          h(
+            "p",
+            { class: "muted small" },
+            `The rate divides cases in this database by the ${fmt(
+              Engine.CONGREGATIONS
+            )} congregations counted in 2020. Each case is counted as one congregation. The number follows the switch at the top of the page, but not search or filters.`
+          )
+        ),
+        h(
+          "section",
+          { class: "panel" },
+          h("h2", {}, "Source"),
+          h(
+            "p",
+            {},
+            `2020 U.S. Religion Census: 161.2M adherents in ${fmt(
+              Engine.CONGREGATIONS
+            )} congregations.`
+          ),
+          h(
+            "p",
+            { class: "small" },
+            "Clifford A. Grammich, Erica Dollhopf, Mary Gautier, Richard Houseal, Dale E. Jones, Alexei Krindatch, Richie Stanley, and Scott Thumma. 2022. ",
+            h(
+              "cite",
+              {},
+              "2020 U.S. Religion Census: Religious Congregations & Adherents Study"
+            ),
+            ". Association of Statisticians of American Religious Bodies."
+          )
+        )
+      )
+    );
+  }
+
   // --- Router ----------------------------------------------------------------------------
   let lastView = null;
   function render() {
@@ -1520,7 +1585,7 @@
       a.href = toHash({ ...state, view: a.dataset.view, id: null, q: "" });
     });
     document.body.dataset.view = state.view;
-    ({ cases: renderCases, charts: renderCharts, ask: renderAsk })[
+    ({ cases: renderCases, charts: renderCharts, ask: renderAsk, discussion: renderDiscussion })[
       state.view
     ]();
     if (lastView !== state.view) {
@@ -1531,7 +1596,7 @@
     document.title =
       (c
         ? `${words.titleOf(c)}, ${words.placeOf(c)}`
-        : { cases: "Cases", charts: "Charts", ask: state.q || "Ask" }[
+        : { cases: "Cases", charts: "Charts", ask: state.q || "Ask", discussion: "Discussion" }[
             state.view
           ]) + " | VPP House of Worship Data Dashboard";
   }
