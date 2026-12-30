@@ -62,3 +62,12 @@ test("no two cases share an address, so a case can stand for a congregation", ()
   const seen = e.cases.filter((c) => c.address).map((c) => `${c.address}|${c.city}|${c.state}`.toLowerCase());
   assert.equal(new Set(seen).size, seen.length);
 });
+
+test("a person's risk divides people by adherents, then by years", () => {
+  const r = Engine.personRisk(1612, 10);
+  assert.equal(r.period.perMillion.toFixed(6), "10.000000");
+  assert.equal(r.period.percent.toFixed(6), "0.001000");
+  assert.equal(r.period.oneIn, 100000);
+  assert.equal(r.year.oneIn, 1000000);
+  assert.equal(Engine.personRisk(0, 10).year.oneIn, null);
+});

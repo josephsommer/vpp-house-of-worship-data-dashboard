@@ -261,8 +261,9 @@
     };
   }
 
-  // Congregations in the 2020 U.S. Religion Census (cited on the Discussion tab).
+  // Congregations and adherents in the 2020 U.S. Religion Census (cited on the Discussion tab).
   const CONGREGATIONS = 356910;
+  const ADHERENTS = 161200000; // published as 161.2M
   // Each case is a different place, so cases stand in for congregations affected.
   function congregationRate(cases, years) {
     const per100k = (cases / CONGREGATIONS) * 100000;
@@ -273,5 +274,22 @@
     };
   }
 
-  globalThis.Engine = { createEngine, congregationRate, CONGREGATIONS, NONE, BLANK, UNKNOWN };
+  // Average risk to one adherent, over the whole period and in one year.
+  function personRisk(people, years) {
+    const chance = people / ADHERENTS;
+    const both = (p) => ({
+      perMillion: p * 1e6,
+      percent: p * 100,
+      oneIn: p ? Math.round(1 / p) : null,
+    });
+    return { period: both(chance), year: both(chance / years) };
+  }
+
+  globalThis.Engine = {
+    createEngine,
+    congregationRate,
+    personRisk,
+    CONGREGATIONS,
+    ADHERENTS,
+    NONE, BLANK, UNKNOWN };
 })();

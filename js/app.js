@@ -1509,7 +1509,28 @@
     const from = Math.min(...years),
       to = Math.max(...years);
     const n = engine.cases.length;
-    const r = Engine.congregationRate(n, to - from + 1);
+    const span = to - from + 1;
+    const r = Engine.congregationRate(n, span);
+    const rows = engine.match();
+    const killed = engine.valueOf(rows, "victims").value;
+    const injured = engine.valueOf(rows, "injured").value;
+    const people = [killed, injured, killed + injured];
+    const risks = people.map((x) => Engine.personRisk(x, span));
+    const either = risks[2];
+    // Two significant digits, written out in full: 0.000012, not 1.2e-5
+    const small = (x) =>
+      x.toLocaleString("en-US", {
+        maximumSignificantDigits: 2,
+        minimumSignificantDigits: 2,
+      });
+    const rough = (x) => Number(x.toPrecision(3)).toLocaleString("en-US");
+    const riskRow = (label, cells) =>
+      h(
+        "tr",
+        {},
+        h("th", { scope: "row" }, label),
+        cells.map((x) => h("td", { class: "num" }, x))
+      );
     main.replaceChildren(
       h(
         "div",
@@ -1528,7 +1549,9 @@
             {},
             `were affected by homicide in ${from}–${to}: ${fmt(
               n
-            )} cases, or about 1 in ${fmt(r.oneIn)}. That is ${r.perYear.toFixed(
+            )} cases, or about 1 in ${fmt(r.oneIn)} (${small(
+              r.per100k / 1000
+            )}%). That is ${r.perYear.toFixed(
               1
             )} per 100,000 a year.`
           ),
@@ -1538,6 +1561,76 @@
             `The rate divides cases in this database by the ${fmt(
               Engine.CONGREGATIONS
             )} congregations counted in 2020. Each case is counted as one congregation. The number follows the switch at the top of the page, but not search or filters.`
+          )
+        ),
+        h(
+          "section",
+          { class: "panel" },
+          h("h2", {}, "What is one person’s chance of being a victim?"),
+          h(
+            "p",
+            { class: "headline" },
+            `${small(either.year.percent)}% a year`
+          ),
+          h(
+            "p",
+            {},
+            `or about 1 in ${rough(
+              either.year.oneIn
+            )}, of being killed or injured in one of these cases. Over all of ${from}–${to} it is ${small(
+              either.period.percent
+            )}%, or about 1 in ${rough(either.period.oneIn)}.`
+          ),
+          h(
+            "div",
+            { class: "table-view" },
+            h(
+              "table",
+              {},
+              h(
+                "thead",
+                {},
+                h(
+                  "tr",
+                  {},
+                  h("td", {}),
+                  ["Killed", "Injured", "Either"].map((x) =>
+                    h("th", { scope: "col", class: "num" }, x)
+                  )
+                )
+              ),
+              h(
+                "tbody",
+                {},
+                riskRow(`People, ${from}–${to}`, people.map(fmt)),
+                riskRow(
+                  "Per million adherents",
+                  risks.map((x) => small(x.period.perMillion))
+                ),
+                riskRow(
+                  "Per million a year",
+                  risks.map((x) => small(x.year.perMillion))
+                ),
+                riskRow(
+                  `Chance, ${from}–${to}`,
+                  risks.map((x) => small(x.period.percent) + "%")
+                ),
+                riskRow(
+                  "Chance in a year",
+                  risks.map((x) => small(x.year.percent) + "%")
+                )
+              )
+            )
+          ),
+          h(
+            "p",
+            { class: "muted small" },
+            "These are averages: people killed or injured, divided by the 161.2 million adherents counted in 2020. Not every victim was an adherent, and risk differs from person to person and place to place."
+          ),
+          h(
+            "p",
+            { class: "muted small" },
+            "The database only includes cases where someone was killed. Assaults, shootings and other violence with no death are not counted, so the chance of being a victim of any violence is higher than this."
           )
         ),
         h(

@@ -979,6 +979,11 @@ button.legend-row:hover .legend-name {
 .discussion .panel > p {
   max-width: 70ch;
 }
+@media (max-width: 640px) {
+  .discussion .table-view table {
+    font-size: 0.8125rem;
+  }
+}
 
 /* Filter dialog */
 dialog {
