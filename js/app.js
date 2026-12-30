@@ -1524,6 +1524,8 @@
         minimumSignificantDigits: 2,
       });
     const rough = (x) => Number(x.toPrecision(3)).toLocaleString("en-US");
+    const traffic = Engine.TRAFFIC;
+    const trafficRisk = traffic.deaths / traffic.drivers;
     const riskRow = (label, cells) =>
       h(
         "tr",
@@ -1636,7 +1638,48 @@
         h(
           "section",
           { class: "panel" },
-          h("h2", {}, "Source"),
+          h("h2", {}, "How many people die in motor vehicle traffic?"),
+          h(
+            "p",
+            { class: "headline" },
+            `${(trafficRisk * 1e5).toFixed(2)} deaths per 100,000 licensed drivers`
+          ),
+          h(
+            "p",
+            {},
+            `in ${traffic.year}: ${fmt(traffic.deaths)} deaths and ${fmt(
+              traffic.drivers
+            )} licensed drivers in the US. That is ${small(
+              trafficRisk * 100
+            )}%, or about 1 in ${rough(1 / trafficRisk)}, in one year.`
+          ),
+          h(
+            "p",
+            { class: "muted small" },
+            "Deaths include everyone killed in a highway vehicle crash who died within 30 days, not only drivers. This number does not change with the switch at the top of the page."
+          ),
+          h(
+            "p",
+            { class: "small" },
+            "Source: Federal Highway Administration, U.S. Department of Transportation. April 2026. “",
+            h(
+              "a",
+              {
+                href: "https://www.fhwa.dot.gov/policyinformation/statistics/2024/fi200.cfm",
+                target: "_blank",
+                rel: "noopener noreferrer",
+              },
+              "Motor Vehicle Traffic Fatalities, 1900–2024"
+            ),
+            ",” Table FI-200. ",
+            h("cite", {}, "Highway Statistics 2024"),
+            "."
+          )
+        ),
+        h(
+          "section",
+          { class: "panel" },
+          h("h2", {}, "Source for congregations and adherents"),
           h(
             "p",
             {},

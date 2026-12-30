@@ -274,6 +274,9 @@
     };
   }
 
+  // FHWA Highway Statistics 2024, Table FI-200 (cited on the Discussion tab).
+  const TRAFFIC = { year: 2024, deaths: 39254, drivers: 239824944 };
+
   // Average risk to one adherent, over the whole period and in one year.
   function personRisk(people, years) {
     const chance = people / ADHERENTS;
@@ -291,5 +294,6 @@
     personRisk,
     CONGREGATIONS,
     ADHERENTS,
+    TRAFFIC,
     NONE, BLANK, UNKNOWN };
 })();

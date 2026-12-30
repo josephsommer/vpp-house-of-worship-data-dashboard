@@ -71,3 +71,8 @@ test("a person's risk divides people by adherents, then by years", () => {
   assert.equal(r.year.oneIn, 1000000);
   assert.equal(Engine.personRisk(0, 10).year.oneIn, null);
 });
+
+test("the traffic death rate matches the one FHWA published", () => {
+  const { deaths, drivers } = Engine.TRAFFIC;
+  assert.equal(((deaths / drivers) * 1e5).toFixed(2), "16.37");
+});
