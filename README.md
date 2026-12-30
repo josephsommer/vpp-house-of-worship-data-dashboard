@@ -1,13 +1,13 @@
 # VPP House of Worship Data Dashboard
 
-A static site for exploring the Violence Project's House of Worship database: 399 cases, 2000–2025.
+A static site for exploring the Violence Project's House of Worship database from 2000–2025.
 
 - **Cases**: search, filter by any field, and read each case in full.
 - **Charts**: bar and pie charts of cases, people killed, people injured, or averages, by any coded field. Click a bar or slice to see its cases.
 - **Ask**: plain-English questions, such as "which states had the most shootings since 2015".
 - **Discussion**: the rate of congregations affected by homicide, one person's average chance of being killed or injured, the census both are based on, and the US traffic death rate per licensed driver.
 
-A switch at the top of every view, **Hide cases not tied to the house of worship**, leaves out the 183 cases where the place was only the setting, where the violence happened elsewhere, or where too little is known. It is off by default, and links remember it.
+A switch at the top of every view, leaves out the cases where the place was only the setting, where the violence happened elsewhere, or where too little is known. It is off by default, and links remember it.
 
 Everything runs in the browser. There is no server, build step, framework or network call.
 

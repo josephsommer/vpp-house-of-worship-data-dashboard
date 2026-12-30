@@ -1459,7 +1459,7 @@
         "label",
         { class: "check" },
         box,
-        h("span", {}, "Hide cases not tied to the house of worship")
+        h("span", {}, "Hide cases not directly involving the house of worship")
       ),
       count,
       h(
