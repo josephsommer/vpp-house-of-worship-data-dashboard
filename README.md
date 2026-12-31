@@ -5,7 +5,9 @@ A static site for exploring the Violence Project's House of Worship database: 39
 - **Cases**: search, filter by any field, and read each case in full.
 - **Charts**: bar and pie charts of cases, people killed, people injured, or averages, by any coded field. Click a bar or slice to see its cases.
 - **Ask**: plain-English questions, such as "which states had the most shootings since 2015".
+<!-- Hidden for now: see the comment in index.html.
 - **Discussion**: the rate of congregations affected by homicide, one person's average chance of being killed or injured, the census both are based on, and the US traffic death rate per licensed driver.
+-->
 
 A switch at the top of every view, **Hide cases not tied to the house of worship**, leaves out the 183 cases where the place was only the setting, where the violence happened elsewhere, or where too little is known. It is off by default, and links remember it.
 
@@ -54,7 +56,7 @@ To teach it a new word, add it to the lists at the top of the file and a line to
 
 - "No evidence" means researchers found nothing on record. It does not rule something out.
 - "Mass shooting" in Ask means four or more people killed with a firearm. The database has no such field.
-- The Discussion rate is cases divided by the 356,910 congregations in the 2020 U.S. Religion Census. It covers the whole period, with a yearly average beside it. A person's chance is people killed or injured divided by the census's 161.2 million adherents; violence with no death is not in the database, so it is an undercount. Both counts are in `js/engine.js` (`CONGREGATIONS`, `ADHERENTS`), with the 2024 traffic figures (`TRAFFIC`); the citations are in `js/app.js`.
+<!-- - The Discussion rate is cases divided by the 356,910 congregations in the 2020 U.S. Religion Census. It covers the whole period, with a yearly average beside it. A person's chance is people killed or injured divided by the census's 161.2 million adherents; violence with no death is not in the database, so it is an undercount. Both counts are in `js/engine.js` (`CONGREGATIONS`, `ADHERENTS`), with the 2024 traffic figures (`TRAFFIC`); the citations are in `js/app.js`. -->
 - Region is added from the state, using Census Bureau regions.
 - Victims recorded as "Unborn", "1 month" or "11 months" count as age 0 in age filters and averages.
 
