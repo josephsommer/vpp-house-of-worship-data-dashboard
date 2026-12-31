@@ -143,7 +143,7 @@
     const pick = (k, ok, d) => (ok(p.get(k)) ? p.get(k) : d);
     const next = {
       ...state,
-      view: ["cases", "charts", "ask", "discussion"].includes(view) ? view : "cases",
+      view: ["cases", "charts", "ask" /*, "discussion" */].includes(view) ? view : "cases",
     };
     next.tied = p.get("tied") === "1";
     next.id =
